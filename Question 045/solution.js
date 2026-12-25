@@ -1,19 +1,28 @@
 /**
- * @param {string} s
- * @param {string[]} dictionary
- * @return {string}
+ * @param {number} n
+ * @return {boolean}
  */
-var findLongestWord = function(S, D) {
-    let ans = ""
-    for (let word of D) {
-        let a = word.length, b = ans.length
-        if (a < b || (a === b && word > ans)) continue
-        let pos = -1
-        for (let char of word) {
-            pos = S.indexOf(char, pos + 1)
-            if (pos === -1) break
+var isHappy = function(n) {
+
+    function sumOfSquares(num) {
+        let sum = 0;
+
+        while (num > 0) {
+            let digit = num % 10;
+            sum += digit * digit;
+            num = Math.floor(num / 10);
         }
-        if (pos !== -1) ans = word
+
+        return sum;
     }
-    return ans
+
+    let slow = n;
+    let fast = n;
+
+    do {
+        slow = sumOfSquares(slow);
+        fast = sumOfSquares(sumOfSquares(fast));
+    } while (slow !== fast);
+
+    return slow === 1;
 };
